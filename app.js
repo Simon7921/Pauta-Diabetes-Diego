@@ -1033,7 +1033,37 @@
     open: function () { show("bitacora"); }
   };
 
+  // V80: transferencia local de un solo uso desde el escáner del mismo sitio.
+  function importFromScanner(){
+    var key='diego:scanner-import:v1',payload=null;
+    try{var raw=localStorage.getItem(key);if(!raw)return;payload=JSON.parse(raw)}
+    catch(e){toast('No se pudo leer la selección del escáner.','info');return}
+    if(!payload||!Array.isArray(payload.items)||!payload.items.length||payload.items.length>40||
+       !(Number(payload.created)>0)||Date.now()-Number(payload.created)>86400000){
+       toast('La selección del escáner está incompleta o vencida.','info');return
+    }
+    var imported=[],rejected=0;
+    payload.items.forEach(function(it){
+      var qty=Number(it.qty),hc100=Number(it.hc100),hc=Number(it.hc),name=String(it.name||'').trim();
+      if(!name||name.length>140||!(qty>0&&qty<=100000)||!(hc100>=0&&hc100<=100)||
+         !Number.isFinite(hc)||hc<0||Math.abs(hc-qty*hc100/100)>0.12){rejected++;return}
+      imported.push({fid:String(it.fid||'scan:'+Date.now()),name:name,qty:qty,unit:null,
+        hc100:hc100,mode:'g',hc:C.hcFor({hc100:hc100},qty,'g'),
+        source:String(it.source||'Escáner').slice(0,180)});
+    });
+    if(!imported.length){toast('No se encontraron carbohidratos válidos.','info');return}
+    var previous=plate.items.slice();
+    try{
+      plate.items=previous.concat(imported);
+      if(S.savePlate(plate)===false)throw new Error('No se guardó el plato');
+      localStorage.removeItem(key);
+      renderInicio();
+      toast('✓ '+imported.length+' alimento(s) escaneados agregados al plato'+(rejected?' · '+rejected+' omitidos':''),'plus');
+    }catch(e){plate.items=previous;toast('No se pudo guardar el plato. Revisa el almacenamiento.','info')}
+  }
+
   applyTheme(); applyFig();
   show((location.hash || "#inicio").slice(1), false);
+  importFromScanner();
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();

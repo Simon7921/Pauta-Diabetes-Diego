@@ -1,0 +1,1 @@
+V80: módulo de escáner bajo Alimentos. Abre página de primera parte (misma URL). Escaneo, búsqueda Open Food Facts, foto y entrada manual. Agregar al plato envía una selección validada mediante localStorage de un solo uso, sin escribir bitácora o Firebase. Preservado resto del diseño V79. Validar con etiqueta y probar cámara en Safari/HTTPS.
