@@ -9,3 +9,5 @@ El escáner intenta abrir cámara en Safari bajo HTTPS. El HTML abierto como arc
 La ficha de productos depende de Open Food Facts y la calidad de sus datos. Comprueba siempre el etiquetado antes de contar carbohidratos.
 
 La bitácora familiar contiene datos sensibles; verifica reglas Firebase y autenticación antes de publicar en un repositorio público.
+
+V84: corregida en sage-dashboard.css la cascada de reglas móviles que sobrescribían cinco comidas con tres o dos columnas. El CSS termina con una regla más específica para #meals. Subir TODOS los archivos descomprimidos incluyendo sage-dashboard.css e index.html.
