@@ -1023,6 +1023,21 @@ html[data-mode=dark] .v53-warning{color:#f1d7a7}
 #s-inicio .v79-exercise-option strong{color:#b5f5d6}
 .v65-correction #v65Target[readonly]{background:#e8ede9;color:#304a3b;cursor:not-allowed}
 </style>
+<style id="v83-home-scan-compact">
+/* V83: ajuste aislado: cinco comidas en una fila y acceso escáner visible en Inicio. */
+#s-inicio .v53-workflow .mgrid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;min-width:0!important}
+#s-inicio .v53-workflow .mgrid .chip{min-width:0!important;min-height:45px!important;height:45px!important;padding:4px 1px!important;gap:3px!important;white-space:normal!important;overflow:visible!important;text-align:center!important;font-size:clamp(8px,2.65vw,11px)!important;letter-spacing:-.025em!important;line-height:1.05!important;box-shadow:none!important}
+#s-inicio .v53-workflow .mgrid .chip .ico{width:17px!important;height:17px!important;flex-shrink:0!important}
+#s-inicio .v53-workflow .mgrid .chip::after{display:none!important}
+#s-inicio .v83-home-scanner{display:flex;align-items:center;gap:9px;min-height:54px;padding:9px 12px;border:1px solid #a7cdbc;background:linear-gradient(140deg,#e5f2ea,#f6faf5);color:#265744;border-radius:14px;text-decoration:none;box-shadow:0 4px 12px rgba(40,85,65,.05)}
+#s-inicio .v83-home-scanner:focus-visible{outline:3px solid #397d66;outline-offset:2px}
+#s-inicio .v83-camera-icon{display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:10px;background:#c8e5d5;font-size:21px}
+#s-inicio .v83-scanner-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+#s-inicio .v83-scanner-copy strong{font-size:13px;line-height:1.15;color:#244b3c}
+#s-inicio .v83-scanner-copy small{font-size:10px;line-height:1.25;color:#496d60}
+#s-inicio .v83-chevron{font-size:25px;color:#3e7963;line-height:1}
+@media(max-width:390px){#s-inicio .v53-workflow .mgrid{gap:3px!important}#s-inicio .v53-workflow .mgrid .chip{font-size:8.8px!important;min-height:44px!important;height:44px!important}#s-inicio .v53-workflow .mgrid .chip .ico{width:16px!important;height:16px!important}}
+</style>
 </head>
 <body>
 <button type="button" id="mobileMenuButton" class="mobile-menu-button" aria-label="Abrir menú con todas las secciones" aria-controls="mainSidebar" aria-expanded="false"><span aria-hidden="true">☰</span><span>Menú</span></button>
@@ -1135,6 +1150,7 @@ html[data-mode=dark] .v53-warning{color:#f1d7a7}
     <div class="section-intro"><div class="dashboard-section-heading"><div><span class="soft-kicker">ARMA TU PLATO</span><h2>¿Qué comida vamos a preparar?</h2><p class="meal-helper">Toca una opción para buscar y agregar alimentos a tu plato.</p></div></div></div>
     <div class="v58-next-meal" id="v58MealCountdown" role="status" aria-live="off">Próxima comida según horario</div>
     <div class="mgrid" id="meals" role="group" aria-label="Selecciona la comida que quieres preparar"></div><div class="meal-selection-status" id="mealSelectionStatus" aria-live="polite"></div>
+    <a id="v83HomeScanner" class="v83-home-scanner" href="escaner/" aria-label="Abrir cámara para escanear código de barras y calcular carbohidratos por porción"><span class="v83-camera-icon" aria-hidden="true">📷</span><span class="v83-scanner-copy"><strong>Escanear código de barras</strong><small>Carbos por porción · Edita cuánto consumirá Diego</small></span><span class="v83-chevron" aria-hidden="true">›</span></a>
     <details class="ux-extra"><summary>📷 Escanear etiquetas, fotos y más opciones <span>⌄</span></summary><div class="ux-extra-inner">
     <div class="diego-home-actions" aria-label="Accesos a fotografía nutricional">
       <button class="diego-home-action" type="button" data-photo-jump="label"><span class="diego-action-emoji" aria-hidden="true">📦</span><span><b>Escanear etiqueta</b><small>Leer producto con IA si está conectada</small></span><span aria-hidden="true">›</span></button>
@@ -1638,7 +1654,7 @@ if($('familyStatus')){new MutationObserver(sync).observe($('familyStatus'),{subt
  const hero=home.querySelector('.sage-hero');if(!hero)return;
  const flow=document.createElement('div');flow.className='v53-workflow v54-workflow';flow.id='v53Workflow';hero.after(flow);
  const move=node=>{if(node)flow.appendChild(node)};
- move(home.querySelector('.section-intro'));move($('meals'));move($('mealSelectionStatus'));move($('v71Activity'));
+ move(home.querySelector('.section-intro'));move($('meals'));move($('mealSelectionStatus'));move($('v83HomeScanner'));move($('v71Activity'));
  // Reutiliza el cálculo clínico-matemático original: no se crea una segunda calculadora.
  const quick=home.querySelector('.home-quickcalc');move(quick);
  move($('homeFoodFavorites'));

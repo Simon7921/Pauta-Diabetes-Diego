@@ -1,15 +1,11 @@
-# Diego Familiar V82 — GitHub Pages
+Diego Familiar V83 — acceso a cámara desde Inicio
 
-Esta versión conserva el diseño y el módulo de escáner V81. La pantalla Inicio muestra las cinco comidas en una fila y el acceso a Escanear código de barras, con actividad física y cálculo rápido a continuación.
+Sube todos los archivos del ZIP descomprimido a la RAÍZ de tu repositorio GitHub Pages. Mantén la carpeta escaner/ intacta.
 
-## Publicación
-1. Descomprime el ZIP. Sube **todos los archivos y carpetas** a la raíz del repositorio. Mantén `escaner/index.html` dentro de `escaner/`.
-2. GitHub → Settings → Pages → Deploy from a branch → `main` / `(root)`.
-3. Abre la URL HTTPS de GitHub Pages directamente en Safari. Da permiso de cámara.
-4. Revisa que Firebase Authentication autorice el dominio y que las reglas de Firebase restrinjan correctamente los datos personales.
+Inicio > debajo de las cinco comidas > 📷 Escanear código de barras. Enlace relativo escaner/ (compatible con sitio raíz y repositorio de proyecto).
 
-## Protección de datos
-GitHub Pages publica todos los archivos de forma pública. No subir historiales médicos ni exportaciones privadas al repositorio. Se conserva el acceso autenticado a la bitácora mediante Firebase, cuya seguridad depende de reglas configuradas correctamente.
+El escáner intenta abrir cámara en Safari bajo HTTPS. El HTML abierto como archivo o dentro de visor puede no ofrecer acceso a cámara.
 
-## Nota
-La cámara, la base de productos y el guardado familiar necesitan pruebas en los dispositivos reales. La app no sustituye la indicación médica ni verifica por sí sola datos nutricionales de terceros.
+La ficha de productos depende de Open Food Facts y la calidad de sus datos. Comprueba siempre el etiquetado antes de contar carbohidratos.
+
+La bitácora familiar contiene datos sensibles; verifica reglas Firebase y autenticación antes de publicar en un repositorio público.
